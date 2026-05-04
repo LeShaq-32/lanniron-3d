@@ -38,6 +38,7 @@ export function initHeroVideo() {
   const wordTop = section.querySelector('.hero-word--top')
   const wordBottom = section.querySelector('.hero-word--bottom')
   const words = section.querySelectorAll('.hero-word')
+  const eyebrow = section.querySelector('.hero-eyebrow')
   const subtitle = section.querySelector('.hero-subtitle')
   const soundBtn = section.querySelector('.hero-sound-toggle')
 
@@ -128,13 +129,12 @@ export function initHeroVideo() {
     tl.to(words, { opacity: 0, ease: 'none', duration: 0.3 }, 0.7)
   }
 
-  // Sous-titre s'estompe sur la 1ʳᵉ moitié du scroll
+  // Eyebrow + sous-titre s'estompent en parallèle sur la 1ʳᵉ moitié
+  if (eyebrow) {
+    tl.to(eyebrow, { opacity: 0, ease: 'none', duration: 0.5 }, 0)
+  }
   if (subtitle) {
-    tl.to(subtitle, {
-      opacity: 0,
-      ease: 'none',
-      duration: 0.5,
-    }, 0)
+    tl.to(subtitle, { opacity: 0, ease: 'none', duration: 0.5 }, 0)
   }
 
   return {

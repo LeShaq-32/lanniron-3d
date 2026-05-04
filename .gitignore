@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Dev-only preview pages (hors-versionnement)
+dev-*.html
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

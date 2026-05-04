@@ -17,7 +17,7 @@
     <div class="vignette" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a href="#hero" class="brand">Lanniron</a>
+      <a href="#hero-video" class="brand">Lanniron</a>
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="#histoire" data-i18n="nav.histoire">Histoire</a>
         <a href="#experiences" data-i18n="nav.experiences">Expériences</a>
@@ -32,9 +32,6 @@
       </nav>
     </header>
 
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <canvas id="scene" aria-hidden="true"></canvas>
-
     <main id="app">
       <!-- ============================================================
            Hero — image de fond + vidéo carrée centrale qui s'étend au scroll
@@ -45,6 +42,9 @@
         <div class="hero-bg" aria-hidden="true">
           <img src="/images/image-home-fond.webp" alt="" loading="eager" fetchpriority="high" />
         </div>
+
+        <!-- Eyebrow : label discret juste sous le menu -->
+        <p class="hero-eyebrow">Domaine familial · depuis le XVII<sup>e</sup> siècle</p>
 
         <!-- Container vidéo central qui s'étend au scroll -->
         <div class="hero-stage">
@@ -62,11 +62,11 @@
           </video>
         </div>
 
-        <!-- Texte mix-blend -->
-        <div class="hero-text-wrapper">
-          <h1 class="hero-word hero-word--top">Domaine</h1>
-          <h1 class="hero-word hero-word--bottom">Lanniron</h1>
-        </div>
+        <!-- Titre principal mix-blend (h1 sémantique unique) -->
+        <h1 class="hero-text-wrapper">
+          <span class="hero-word hero-word--top">L'Orangerie</span>
+          <span class="hero-word hero-word--bottom">de Lanniron</span>
+        </h1>
 
         <!-- Sous-titre -->
         <p class="hero-subtitle">L'Orangerie — Lieu d'exception en Bretagne</p>
@@ -92,41 +92,6 @@
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
           </svg>
         </button>
-      </section>
-
-      <section id="hero" class="section section--hero">
-        <p class="overline" data-anim="eyebrow" data-i18n="hero.eyebrow">Quimper · Bretagne</p>
-        <h1 class="display" data-anim="title"><span data-i18n="hero.title.line1">L'Orangerie</span><br /><em data-i18n="hero.title.line2">de Lanniron</em></h1>
-        <p class="kicker" data-anim="subtitle" data-i18n="hero.tagline">Domaine familial · Depuis le XVIIᵉ siècle</p>
-
-        <ul class="stats" data-anim="stats" aria-label="Chiffres clés du domaine">
-          <li class="stat">
-            <span class="stat-num">45</span>
-            <span class="stat-label" data-i18n="hero.stat1.label">hectares</span>
-          </li>
-          <li class="stat">
-            <span class="stat-num">XVII<sup>e</sup></span>
-            <span class="stat-label" data-i18n="hero.stat2.label">siècle</span>
-          </li>
-          <li class="stat">
-            <span class="stat-num">1833</span>
-            <span class="stat-label" data-i18n="hero.stat3.label">famille</span>
-          </li>
-          <li class="stat">
-            <span class="stat-num">5<span class="star">★</span></span>
-            <span class="stat-label" data-i18n="hero.stat4.label">classement</span>
-          </li>
-        </ul>
-
-        <div class="hero-cta" data-anim="cta">
-          <a href="#contact" class="btn btn--primary" data-i18n="hero.cta.primary">Réserver un séjour</a>
-          <a href="#histoire" class="btn btn--ghost" data-i18n="hero.cta.secondary">Découvrir le domaine</a>
-        </div>
-
-        <a href="#histoire" class="scroll-hint" data-anim="hint" aria-label="Faire défiler vers le contenu">
-          <span class="scroll-hint-label" data-i18n="hero.scroll">Découvrir</span>
-          <span class="scroll-hint-line" aria-hidden="true"></span>
-        </a>
       </section>
 
       <section id="histoire" class="section section--histoire" aria-label="Histoire">
@@ -383,13 +348,6 @@
         </div>
       </div>
     </footer>
-
-    <aside class="ui-buttons" aria-label="Contrôles de la scène 3D">
-      <button type="button" class="ui-btn is-active" data-ui="rotate" aria-label="Rotation automatique" title="Rotation automatique">↻</button>
-      <button type="button" class="ui-btn" data-ui="day" aria-label="Mode jour" title="Mode jour">☀</button>
-      <button type="button" class="ui-btn is-active" data-ui="night" aria-label="Mode nuit" title="Mode nuit">☾</button>
-      <button type="button" class="ui-btn" data-ui="reset" aria-label="Recadrer la caméra" title="Recadrer la caméra">⌂</button>
-    </aside>
 
     <script type="module" src="/src/main.js"></script>
   </body>

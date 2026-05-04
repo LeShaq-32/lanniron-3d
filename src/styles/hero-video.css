@@ -90,7 +90,7 @@
   display: block;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(3rem, 8vw, 7rem);
+  font-size: clamp(2.5rem, 7vw, 6rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: rgba(255, 255, 255, 0.55);
@@ -104,6 +104,31 @@
   user-select: none;
   transform-origin: center center;
   will-change: transform, opacity;
+}
+
+/* --- Eyebrow (label en haut, sous le menu) --------------- */
+.hero-eyebrow {
+  position: absolute;
+  top: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero-eyebrow sup {
+  text-transform: lowercase;
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
 }
 
 /* --- Sous-titre ------------------------------------------ */
@@ -179,7 +204,15 @@
     );
   }
   .hero-word {
-    font-size: clamp(2.5rem, 12vw, 5rem);
+    font-size: clamp(2.2rem, 10vw, 4.5rem);
+  }
+  .hero-eyebrow {
+    top: 5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    padding: 0 1rem;
+    text-align: center;
+    white-space: normal;
   }
   .hero-subtitle {
     font-size: 0.75rem;
