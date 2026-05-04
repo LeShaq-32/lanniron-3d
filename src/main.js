@@ -7,6 +7,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { initHeroVideo } from './sections/hero-video.js'
 import { initHistoire } from './sections/histoire.js'
+import { initNavTheme } from './sections/nav-theme.js'
 import { initLanguage } from './i18n.js'
 
 initLanguage()
@@ -28,6 +29,9 @@ const heroVideo = initHeroVideo()
 
 // Section histoire : split layout cinéma avec sticky reveal et masque ligne par ligne
 const histoire = initHistoire()
+
+// Menu adaptatif : bascule light/dark selon la section visible
+initNavTheme()
 
 gsap.fromTo('#experiences .experiences-header [data-reveal]',
   { y: 30, opacity: 0 },

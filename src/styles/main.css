@@ -65,6 +65,9 @@ main {
   z-index: 2;
 }
 
+/* Menu adaptatif : --nav-color/--nav-shadow basculent selon le
+   data-current-theme posé par initNavTheme() (Hero=dark / Histoire=light…).
+   Default = dark (le hero-video est la première section visible). */
 .site-header {
   position: fixed;
   top: 0;
@@ -75,8 +78,21 @@ main {
   justify-content: space-between;
   align-items: center;
   padding: 1.75rem 2.5rem;
-  color: rgba(255, 255, 255, 0.95);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  --nav-color: rgba(255, 255, 255, 0.95);
+  --nav-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  transition: none;
+}
+
+.site-header[data-current-theme="light"] {
+  --nav-color: rgba(20, 20, 20, 0.85);
+  --nav-shadow: none;
+}
+
+.site-header a,
+.site-header .brand {
+  color: var(--nav-color);
+  text-shadow: var(--nav-shadow);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
 }
 
 .brand {
