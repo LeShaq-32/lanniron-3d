@@ -27,6 +27,22 @@
   filter: brightness(0.8);
 }
 
+/* Vignette cinéma : assombrit les bords pour faire ressortir le carré
+   vidéo central. Le pseudo couvre toute la .hero-bg, sous tous les
+   autres calques (stage z=2, texte z=3, sous-titre z=4, son z=10). */
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  pointer-events: none;
+}
+
 /* --- Stage vidéo (carrée au départ → plein écran au scroll) - */
 .hero-stage {
   position: absolute;
@@ -101,7 +117,7 @@
   font-size: 0.95rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 0.95;
   mix-blend-mode: difference;
   white-space: nowrap;
   pointer-events: none;
@@ -150,6 +166,15 @@
   .hero-stage {
     width: 60vw;
     height: 60vw;
+  }
+  /* Vignette adoucie sur petit écran (bords moins sombres) */
+  .hero-bg::after {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.35) 50%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
   }
   .hero-word {
     font-size: clamp(2.5rem, 12vw, 5rem);
