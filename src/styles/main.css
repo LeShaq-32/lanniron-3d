@@ -400,148 +400,11 @@ main {
   will-change: opacity, transform;
 }
 
-.section--histoire {
-  max-width: none;
-  width: 100%;
-  margin: 0;
-  padding: 12rem 2.5rem;
-  display: block;
-  background: var(--bg-2);
-  position: relative;
-  overflow: hidden;
-  min-height: 100vh;
-}
-
-.histoire-grid {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 6rem;
-  align-items: center;
-}
-
-.histoire-visual {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 600px;
-}
-
-.histoire-watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(15rem, 25vw, 30rem);
-  line-height: 1;
-  color: var(--gold);
-  opacity: .06;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-  letter-spacing: -.015em;
-}
-
-.histoire-image {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 460px;
-  aspect-ratio: 4 / 5;
-  margin: 0 auto;
-  background: var(--bg-2);
-  overflow: hidden;
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55);
-}
-.histoire-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-.histoire-content {
-  position: relative;
-  z-index: 2;
-  max-width: 540px;
-  padding: 1rem 0;
-}
-.histoire-content .overline {
-  margin-bottom: 1.5rem;
-}
-
-.histoire-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-  line-height: 1.18;
-  letter-spacing: -.005em;
-  color: var(--cream);
-  margin-bottom: 2.75rem;
-}
-.histoire-title em {
-  font-style: italic;
-  color: var(--gold);
-  font-weight: 400;
-}
-
-.histoire-p {
-  font-family: var(--font-body);
-  font-weight: 300;
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: var(--text-soft);
-  margin-bottom: 1.5rem;
-}
-.histoire-p:last-of-type { margin-bottom: 0; }
-.histoire-p em {
-  font-style: italic;
-  color: var(--gold-bright);
-  font-weight: 400;
-}
-
-.histoire-stats {
-  list-style: none;
-  display: flex;
-  margin: 3.5rem 0 0;
-  padding: 2.25rem 0 0;
-  border-top: 1px solid rgba(245, 239, 225, .1);
-}
-.histoire-stats li {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0 1.5rem;
-  border-right: 1px solid rgba(201, 169, 110, .28);
-}
-.histoire-stats li:first-child { padding-left: 0; }
-.histoire-stats li:last-child { border-right: 0; padding-right: 0; }
-.histoire-stats .stat-label {
-  text-align: left;
-}
-
-@media (max-width: 900px) {
-  .section--histoire { padding: 6rem 1.5rem; }
-  .histoire-grid {
-    grid-template-columns: 1fr;
-    gap: 4rem;
-  }
-  .histoire-visual { min-height: 460px; }
-  .histoire-image { max-width: 360px; }
-  .histoire-watermark { font-size: clamp(10rem, 40vw, 18rem); }
-  .histoire-content { padding: 0; max-width: 100%; }
-  .histoire-stats li { padding: 0 .9rem; }
-}
+/* Styles de la section #histoire dans src/styles/histoire.css */
 
 .section--experiences {
+  position: relative;
+  z-index: 1;                  /* sous .section--histoire pendant le pin */
   display: block;
   padding: 12rem 2.5rem;
 }
@@ -818,7 +681,6 @@ main {
   .stat-label { font-size: .55rem; letter-spacing: .22em; }
   .hero-cta { flex-direction: column; width: 100%; max-width: 320px; }
   .btn { width: 100%; }
-  .histoire-p { font-size: 1.05rem; line-height: 1.7; }
   .section--experiences { padding: 6rem 1.25rem; }
 }
 

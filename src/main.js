@@ -1,11 +1,13 @@
 import './styles/main.css'
 import './styles/hero-video.css'
+import './styles/histoire.css'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { initChateau } from './scenes/chateau.js'
 import { initHeroVideo } from './sections/hero-video.js'
+import { initHistoire } from './sections/histoire.js'
 import { initLanguage } from './i18n.js'
 
 initLanguage()
@@ -27,6 +29,9 @@ const chateau = canvas ? initChateau(canvas) : null
 
 // Section hero-video : vidéo qui s'étend en plein écran au scroll
 const heroVideo = initHeroVideo()
+
+// Section histoire : split layout cinéma avec sticky reveal et masque ligne par ligne
+const histoire = initHistoire()
 
 const intro = gsap.timeline({
   defaults: { ease: 'power3.out', duration: 0.6 },
@@ -109,45 +114,6 @@ if (chateau) {
     onUpdate: (self) => chateau.setScrollProgress(self.progress),
   })
 }
-
-gsap.fromTo('.histoire-watermark',
-  { opacity: 0 },
-  {
-    opacity: 0.06,
-    duration: 1.6,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '#histoire',
-      start: 'top 75%',
-      once: true,
-    },
-  })
-
-gsap.fromTo('#histoire [data-reveal]',
-  { y: 30, opacity: 0 },
-  {
-    y: 0,
-    opacity: 1,
-    duration: 0.85,
-    ease: 'power3.out',
-    stagger: 0.1,
-    scrollTrigger: {
-      trigger: '#histoire',
-      start: 'top 75%',
-      once: true,
-    },
-  })
-
-gsap.to('.histoire-image', {
-  yPercent: -15,
-  ease: 'none',
-  scrollTrigger: {
-    trigger: '#histoire',
-    start: 'top bottom',
-    end: 'bottom top',
-    scrub: true,
-  },
-})
 
 gsap.fromTo('#experiences .experiences-header [data-reveal]',
   { y: 30, opacity: 0 },
@@ -250,4 +216,4 @@ if (chateau) {
   btnRotate?.classList.toggle('is-active', chateau.autoRotate)
 }
 
-window.__lanniron = { lenis, chateau, heroVideo }
+window.__lanniron = { lenis, chateau, heroVideo, histoire }

@@ -1,0 +1,263 @@
+/* =========================================================
+   Section Histoire — split layout cinéma 50/50 :
+   - image fixe à gauche, change par fade au changement de chapitre
+   - texte fixe à droite, masque clip-path qui révèle ligne par ligne
+   - ScrollTrigger pin la stage pendant 4 chapitres, snap entre eux
+   ========================================================= */
+
+/* Neutralise les paddings/margins/max-width hérités du sélecteur
+   global .section (main.css) — sinon le pin démarre avec un offset
+   vertical et le contenu n'est pas centré dans le viewport. */
+.section--histoire {
+  position: relative;
+  z-index: 2;                 /* au-dessus de la section suivante pour
+                                 éviter le see-through pendant le pin */
+  min-height: auto;
+  height: 400vh;              /* 4 chapitres × 100vh, sans snap les 100vh
+                                 finaux donnent un temps de lecture suffisant
+                                 au chapitre 4 avant la libération du pin */
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  display: block;
+  background: var(--cream);
+  color: var(--bg);
+  overflow: hidden;
+}
+
+.histoire-stage {
+  position: sticky;            /* fallback no-JS — ScrollTrigger.pin override */
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: var(--cream);    /* opaque pendant le pin — évite tout
+                                  see-through si le z-index ne propage
+                                  pas via fixed (cas Lenis + pinType) */
+  transition: opacity 0.1s linear; /* lisse les paliers du fade JS sur
+                                      certains trackpads (durée courte
+                                      pour ne pas créer d'effet retard) */
+}
+
+/* --- Colonne image (gauche) ------------------------------ */
+.histoire-media {
+  position: relative;
+  overflow: hidden;
+  background: #000;            /* derrière les fades */
+}
+
+.histoire-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+.histoire-img.is-active {
+  opacity: 1;
+}
+
+/* --- Colonne texte (droite) ------------------------------ */
+/* Padding horizontal seulement — le centrage vertical est assuré
+   par le justify-content sur chaque chapter absolu. */
+.histoire-content {
+  position: relative;          /* parent des chapter absolus */
+  padding: 0 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.histoire-chapter {
+  position: absolute;
+  inset: 0 4rem;               /* aligné avec le padding horizontal du parent */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.histoire-chapter.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.histoire-date {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #9CAF88;
+  margin-bottom: 1.5rem;
+}
+
+.histoire-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 2rem;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.histoire-text {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.7);
+  max-width: 540px;
+  margin: 0;
+}
+
+/* --- Effet masque clip-path (révélation ligne par ligne) ---
+   État fermé par défaut, sans transition.
+   À l'activation du chapitre : ouverture sur 1s avec stagger
+   (0s date, 0.2s titre, 0.4s texte). Au passage inactif : snap
+   silencieux à l'état fermé (pas de transition). */
+.histoire-date,
+.histoire-title,
+.histoire-text {
+  clip-path: inset(0 100% 0 0);
+}
+
+.histoire-chapter.is-active .histoire-date,
+.histoire-chapter.is-active .histoire-title,
+.histoire-chapter.is-active .histoire-text {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.histoire-chapter.is-active .histoire-date  { transition-delay: 0s; }
+.histoire-chapter.is-active .histoire-title { transition-delay: 0.2s; }
+.histoire-chapter.is-active .histoire-text  { transition-delay: 0.4s; }
+
+/* --- Indicateur de progression (dots à droite) ----------- */
+.histoire-progress {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.histoire-progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.histoire-progress-dot.is-active {
+  background: #9CAF88;
+  transform: scale(1.5);
+}
+
+/* --- Responsive mobile ----------------------------------- */
+/* < 768px : pas de pin (le JS s'en occupe), pas de masque clip-path,
+   layout vertical : image au-dessus, texte en-dessous, par chapitre.
+   Les chapitres deviennent des blocs autonomes empilés. */
+@media (max-width: 768px) {
+  .section--histoire {
+    height: auto;
+  }
+  .histoire-stage {
+    display: block;
+    height: auto;
+  }
+  .histoire-media {
+    display: none;             /* on n'a pas de moyen propre de pairer
+                                  img+chapter sans casser la structure
+                                  HTML — on assume text-only sur mobile */
+  }
+  .histoire-content {
+    padding: 4rem 1.5rem;
+    display: block;
+  }
+  .histoire-chapter {
+    position: static;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 4rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .histoire-chapter:first-child {
+    border-top: 0;
+  }
+  /* Pas de masque clip-path en mobile */
+  .histoire-date,
+  .histoire-title,
+  .histoire-text,
+  .histoire-chapter.is-active .histoire-date,
+  .histoire-chapter.is-active .histoire-title,
+  .histoire-chapter.is-active .histoire-text {
+    clip-path: none;
+  }
+  .histoire-progress {
+    display: none;
+  }
+}
+
+/* --- Reduced motion -------------------------------------- */
+/* Pas d'animation : tous les chapitres visibles, empilés, sans masque. */
+@media (prefers-reduced-motion: reduce) {
+  .section--histoire {
+    height: auto;
+  }
+  .histoire-stage {
+    display: block;
+    height: auto;
+  }
+  .histoire-media {
+    display: none;
+  }
+  .histoire-content {
+    display: block;
+    padding: 4rem 4rem;
+  }
+  .histoire-chapter {
+    position: static;
+    inset: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .histoire-chapter:first-child {
+    border-top: 0;
+  }
+  .histoire-date,
+  .histoire-title,
+  .histoire-text {
+    clip-path: none;
+  }
+  .histoire-progress {
+    display: none;
+  }
+}

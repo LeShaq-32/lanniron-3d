@@ -130,40 +130,48 @@
       </section>
 
       <section id="histoire" class="section section--histoire" aria-label="Histoire">
-        <div class="histoire-grid">
-          <div class="histoire-visual">
-            <div class="histoire-watermark" aria-hidden="true">MDCCCXXXIII</div>
-            <figure class="histoire-image">
-              <img
-                src="https://lanniron.com/fr/images/1671447255/ori/hd-bandeau-l-orangerie-de-lanniron-jpg.jpg"
-                alt="Façade du château de l'Orangerie de Lanniron"
-                loading="lazy"
-              />
-            </figure>
+        <div class="histoire-stage">
+          <!-- Colonne image (sticky via ScrollTrigger.pin) -->
+          <div class="histoire-media">
+            <img src="/images/hd-bandeau-sunelia-orangerie-lanniron-jpg.webp" alt="" class="histoire-img histoire-img--1 is-active" loading="lazy">
+            <img src="/images/image-home-fond.webp" alt="" class="histoire-img histoire-img--2" loading="lazy">
+            <img src="/images/espace-bien-etre-1-jpg-2.webp" alt="" class="histoire-img histoire-img--3" loading="lazy">
+            <img src="/images/suneliacphoto911-09-2021-7614-jpg.webp" alt="" class="histoire-img histoire-img--4" loading="lazy">
           </div>
 
+          <!-- Colonne texte (chapitres empilés en absolute) -->
           <div class="histoire-content">
-            <p class="overline" data-reveal data-i18n="histoire.eyebrow">L'âme du domaine</p>
-            <h2 class="histoire-title" data-reveal data-i18n="histoire.title">Un héritage <em>vivant</em>, transmis de génération en génération.</h2>
+            <div class="histoire-chapter histoire-chapter--1 is-active">
+              <span class="histoire-date">1440</span>
+              <h2 class="histoire-title">Une demeure d'évêques</h2>
+              <p class="histoire-text">Sur les rives de l'Odet, à deux pas de Quimper, se dresse un domaine que les évêques de Cornouaille ont choisi comme refuge dès le XIIe siècle. En 1440, Bertrand de Rosmadec — celui-là même qui éleva la façade de la cathédrale de Quimper — y fonde un manoir gothique, flanqué de quatre tourelles. Pendant six cents ans, Lanniron sera la résidence d'été d'une lignée d'évêques.</p>
+            </div>
 
-            <p class="histoire-p" data-reveal data-i18n="histoire.p1">Depuis le Moyen Âge, Lanniron fut la résidence d'été des évêques de Quimper. En <em>1833</em>, la famille de Massol en devint propriétaire — et l'est toujours aujourd'hui.</p>
-            <p class="histoire-p" data-reveal data-i18n="histoire.p2">Chaque pierre, chaque arbre, chaque allée de ce domaine de 45 hectares porte la mémoire d'une histoire que nous nous engageons à préserver, à restaurer, à partager.</p>
-            <p class="histoire-p" data-reveal data-i18n="histoire.p3">Le camping, ouvert en 1969, est né de cette volonté : permettre au public de vivre cette mémoire, de respirer cette nature, de séjourner dans un lieu d'exception.</p>
+            <div class="histoire-chapter histoire-chapter--2">
+              <span class="histoire-date">1680</span>
+              <h2 class="histoire-title">L'esprit de Versailles en Bretagne</h2>
+              <p class="histoire-text">À la fin du XVIIe siècle, Monseigneur de Coetlogon, évêque proche de la cour de Louis XIV, découvre Versailles, ses jardins de Le Nôtre, et veut transposer cette élégance à Lanniron. Naissent alors les jardins à la française qui descendent en terrasses jusqu'à la rivière, ponctués du somptueux bassin de Neptune que les marées de l'Odet alimentent encore aujourd'hui.</p>
+            </div>
 
-            <ul class="histoire-stats" data-reveal aria-label="Repères du domaine">
-              <li>
-                <span class="stat-num">192</span>
-                <span class="stat-label" data-i18n="histoire.stat1.label">années familiales</span>
-              </li>
-              <li>
-                <span class="stat-num">45</span>
-                <span class="stat-label" data-i18n="histoire.stat2.label">hectares classés</span>
-              </li>
-              <li>
-                <span class="stat-num">XVII<sup>e</sup></span>
-                <span class="stat-label" data-i18n="histoire.stat3.label">jardins historiques</span>
-              </li>
-            </ul>
+            <div class="histoire-chapter histoire-chapter--3">
+              <span class="histoire-date">1833</span>
+              <h2 class="histoire-title">Une famille, un héritage</h2>
+              <p class="histoire-text">Après la Révolution, le domaine change de mains plusieurs fois. En 1833, la famille de Massol acquiert Lanniron. Depuis bientôt deux siècles, sept générations se succèdent et veillent sur le lieu. Au XIXe siècle, leurs ancêtres rapportent du monde entier les essences qui font aujourd'hui la singularité du parc : séquoias d'Amérique, cyprès chauves de Louisiane, arbres de Judée de Constantinople, palmiers de l'Himalaya.</p>
+            </div>
+
+            <div class="histoire-chapter histoire-chapter--4">
+              <span class="histoire-date">Aujourd'hui</span>
+              <h2 class="histoire-title">45 hectares, à vous</h2>
+              <p class="histoire-text">Inscrit aux Monuments Historiques depuis 1988, le domaine s'étend aujourd'hui sur 45 hectares. L'Orangerie du XVIIIe siècle, son fronton palladien, ses jardins restaurés après l'ouragan de 1987 : tout est là, vivant, prêt à accueillir vos mariages, vos séminaires, vos célébrations. Six siècles d'histoire pour un seul jour : le vôtre.</p>
+            </div>
+          </div>
+
+          <!-- Indicateur de progression (dots à droite) -->
+          <div class="histoire-progress" aria-hidden="true">
+            <span class="histoire-progress-dot is-active" data-chapter="1"></span>
+            <span class="histoire-progress-dot" data-chapter="2"></span>
+            <span class="histoire-progress-dot" data-chapter="3"></span>
+            <span class="histoire-progress-dot" data-chapter="4"></span>
           </div>
         </div>
       </section>
