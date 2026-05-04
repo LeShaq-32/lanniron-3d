@@ -297,6 +297,28 @@ main {
   cursor: pointer;
   isolation: isolate;
   background: var(--bg-2);
+  transition: transform 0.4s ease;
+}
+
+/* Lien stretched : display:contents → invisible côté layout, le clic
+   couvre toute la carte parce que tous les enfants visibles sont
+   à l'intérieur du <a>. Seules les cartes contenant un .card-link
+   reçoivent le lift au hover (signal visuel : pas de lift = pas
+   cliquable, ex carte Spectacles sans URL). */
+.card-link {
+  display: contents;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:has(> .card-link):hover {
+  transform: translateY(-4px);
+}
+
+/* Focus clavier (Tab) sur le lien → outline sur la carte parente */
+.card:focus-within {
+  outline: 2px solid #9CAF88;
+  outline-offset: 4px;
 }
 
 .card-media {
