@@ -12,7 +12,7 @@
   --border: rgba(245, 239, 225, 0.1);
   --border-strong: rgba(245, 239, 225, 0.22);
 
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-body: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
 
