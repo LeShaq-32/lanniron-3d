@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c0e0a" />
+    <meta name="description" content="L'Orangerie de Lanniron — domaine familial du XVIIᵉ siècle à Quimper. Château, parc botanique, golf, expériences d'exception en Bretagne." />
+    <title>L'Orangerie de Lanniron — Domaine d'exception en Bretagne</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a href="#hero" class="brand">Lanniron</a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#histoire" data-i18n="nav.histoire">Histoire</a>
+        <a href="#experiences" data-i18n="nav.experiences">Expériences</a>
+        <a href="#galerie" data-i18n="nav.galerie">Galerie</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#contact" data-i18n="nav.cta">Séjourner</a>
+        <div class="lang-toggle" role="group" aria-label="Langue">
+          <button type="button" class="lang-btn is-active" data-lang="fr" aria-label="Français">FR</button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <main id="app">
+      <!-- ============================================================
+           Hero — image de fond + vidéo carrée centrale qui s'étend au scroll
+           Effet "Video Expansion Text Blend" (21st.dev)
+           ============================================================ -->
+      <section id="hero-video" class="hero-video" aria-label="Vidéo d'introduction">
+        <!-- Image de fond statique -->
+        <div class="hero-bg" aria-hidden="true">
+          <img src="/images/image-home-fond.webp" alt="" loading="eager" fetchpriority="high" />
+        </div>
+
+        <!-- Container vidéo central qui s'étend au scroll -->
+        <div class="hero-stage">
+          <video
+            class="hero-video-el"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/videos/hero-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <!-- Texte mix-blend -->
+        <div class="hero-text-wrapper">
+          <h1 class="hero-word hero-word--top">Domaine</h1>
+          <h1 class="hero-word hero-word--bottom">Lanniron</h1>
+        </div>
+
+        <!-- Sous-titre -->
+        <p class="hero-subtitle">L'Orangerie — Lieu d'exception en Bretagne</p>
+
+        <!-- Bouton son -->
+        <button
+          type="button"
+          class="hero-sound-toggle"
+          data-muted="true"
+          aria-label="Activer le son"
+          title="Activer / couper le son"
+        >
+          <!-- Mute (haut-parleur barré) -->
+          <svg class="icon-mute" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <!-- Unmute (haut-parleur avec ondes) -->
+          <svg class="icon-unmute" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+        </button>
+      </section>
+
+      <section id="hero" class="section section--hero">
+        <p class="overline" data-anim="eyebrow" data-i18n="hero.eyebrow">Quimper · Bretagne</p>
+        <h1 class="display" data-anim="title"><span data-i18n="hero.title.line1">L'Orangerie</span><br /><em data-i18n="hero.title.line2">de Lanniron</em></h1>
+        <p class="kicker" data-anim="subtitle" data-i18n="hero.tagline">Domaine familial · Depuis le XVIIᵉ siècle</p>
+
+        <ul class="stats" data-anim="stats" aria-label="Chiffres clés du domaine">
+          <li class="stat">
+            <span class="stat-num">45</span>
+            <span class="stat-label" data-i18n="hero.stat1.label">hectares</span>
+          </li>
+          <li class="stat">
+            <span class="stat-num">XVII<sup>e</sup></span>
+            <span class="stat-label" data-i18n="hero.stat2.label">siècle</span>
+          </li>
+          <li class="stat">
+            <span class="stat-num">1833</span>
+            <span class="stat-label" data-i18n="hero.stat3.label">famille</span>
+          </li>
+          <li class="stat">
+            <span class="stat-num">5<span class="star">★</span></span>
+            <span class="stat-label" data-i18n="hero.stat4.label">classement</span>
+          </li>
+        </ul>
+
+        <div class="hero-cta" data-anim="cta">
+          <a href="#contact" class="btn btn--primary" data-i18n="hero.cta.primary">Réserver un séjour</a>
+          <a href="#histoire" class="btn btn--ghost" data-i18n="hero.cta.secondary">Découvrir le domaine</a>
+        </div>
+
+        <a href="#histoire" class="scroll-hint" data-anim="hint" aria-label="Faire défiler vers le contenu">
+          <span class="scroll-hint-label" data-i18n="hero.scroll">Découvrir</span>
+          <span class="scroll-hint-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <section id="histoire" class="section section--histoire" aria-label="Histoire">
+        <div class="histoire-grid">
+          <div class="histoire-visual">
+            <div class="histoire-watermark" aria-hidden="true">MDCCCXXXIII</div>
+            <figure class="histoire-image">
+              <img
+                src="https://lanniron.com/fr/images/1671447255/ori/hd-bandeau-l-orangerie-de-lanniron-jpg.jpg"
+                alt="Façade du château de l'Orangerie de Lanniron"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="histoire-content">
+            <p class="overline" data-reveal data-i18n="histoire.eyebrow">L'âme du domaine</p>
+            <h2 class="histoire-title" data-reveal data-i18n="histoire.title">Un héritage <em>vivant</em>, transmis de génération en génération.</h2>
+
+            <p class="histoire-p" data-reveal data-i18n="histoire.p1">Depuis le Moyen Âge, Lanniron fut la résidence d'été des évêques de Quimper. En <em>1833</em>, la famille de Massol en devint propriétaire — et l'est toujours aujourd'hui.</p>
+            <p class="histoire-p" data-reveal data-i18n="histoire.p2">Chaque pierre, chaque arbre, chaque allée de ce domaine de 45 hectares porte la mémoire d'une histoire que nous nous engageons à préserver, à restaurer, à partager.</p>
+            <p class="histoire-p" data-reveal data-i18n="histoire.p3">Le camping, ouvert en 1969, est né de cette volonté : permettre au public de vivre cette mémoire, de respirer cette nature, de séjourner dans un lieu d'exception.</p>
+
+            <ul class="histoire-stats" data-reveal aria-label="Repères du domaine">
+              <li>
+                <span class="stat-num">192</span>
+                <span class="stat-label" data-i18n="histoire.stat1.label">années familiales</span>
+              </li>
+              <li>
+                <span class="stat-num">45</span>
+                <span class="stat-label" data-i18n="histoire.stat2.label">hectares classés</span>
+              </li>
+              <li>
+                <span class="stat-num">XVII<sup>e</sup></span>
+                <span class="stat-label" data-i18n="histoire.stat3.label">jardins historiques</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiences" class="section section--experiences" aria-label="Expériences">
+        <header class="experiences-header">
+          <p class="overline" data-reveal data-i18n="experiences.eyebrow">Vivre Lanniron</p>
+          <h2 class="experiences-title" data-reveal data-i18n="experiences.title">Sept manières <em>d'éprouver</em><br />le domaine.</h2>
+        </header>
+
+        <ul class="experiences-grid">
+          <li class="card card--1" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1740482434/ori/sunelia-luxe-lodge-sunelia-luxe-lodge-3ch-jpg-6.jpg" alt="Lodge luxe avec terrasse privée — Lanniron" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card1.tag">Hébergements</span>
+              <h3 class="card-title" data-i18n="experiences.card1.title">Lodges &amp; cottages d'exception</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card1.desc">Mobil-homes haut de gamme, gîtes en pierre, lodges luxe avec terrasse privée — pour vivre la nature sans rien renoncer au confort.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="card card--2" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1675678132/landscape-medium/02-domaine-de-l-orangerie-de-lanniron-quimper-mariage-reception-16-12-jpg.jpg" alt="Réception de mariage dans le domaine de Lanniron" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card2.tag">Réceptions</span>
+              <h3 class="card-title" data-i18n="experiences.card2.title">Mariages dans un cadre d'histoire</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card2.desc">Châteaux, jardins à la française, orangerie classée — un écrin unique pour les plus beaux jours d'une vie.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="card card--3" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1675678532/landscape-medium/suneliaphoto911-09-2021-571-jpg.jpg" alt="Parcours de golf 9 trous de Lanniron" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card3.tag">Sport</span>
+              <h3 class="card-title" data-i18n="experiences.card3.title">Golf 9 trous &amp; practice</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card3.desc">Un parcours dessiné dans les courbes du domaine, ouvert aux débutants comme aux joueurs confirmés.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="card card--4" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1719404615/ori/espace-bien-etre-1-jpg-2.jpg" alt="Espace bien-être, spa et piscine couverte" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card4.tag">Bien-être</span>
+              <h3 class="card-title" data-i18n="experiences.card4.title">Spa, sauna &amp; piscine couverte</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card4.desc">Un espace dédié au repos, ouvert toute l'année, pensé pour les saisons douces de Bretagne.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="card card--5" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1675679246/landscape-medium/suneliaphoto911-09-2021-37-jpg.jpg" alt="Jardins historiques du XVIIᵉ siècle de Lanniron" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card5.tag">Patrimoine</span>
+              <h3 class="card-title" data-i18n="experiences.card5.title">Jardins historiques du XVIIᵉ</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card5.desc">Une promenade à travers quatre siècles d'art paysager, classés parmi les plus remarquables de France.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="card card--6" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1748783987/landscape-medium/les-cavaliers-de-lanniron-4k-classic-par-antoine-borzeix-132-jpg.jpg" alt="Spectacle équestre des Cavaliers de Lanniron" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card6.tag">Spectacles</span>
+              <h3 class="card-title" data-i18n="experiences.card6.title">Chevalerie &amp; fauconnerie</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card6.desc">Spectacles vivants à ciel ouvert, dans la cour d'honneur du château — une plongée dans l'imaginaire médiéval.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="card card--7" data-card>
+            <img class="card-media" src="https://lanniron.com/fr/images/1764931727/landscape-medium/evenement-terrasse-png.png" alt="Terrasse événementielle pour séminaires d'entreprise" loading="lazy" />
+            <div class="card-overlay" aria-hidden="true"></div>
+            <div class="card-content">
+              <span class="card-tag" data-i18n="experiences.card7.tag">Professionnel</span>
+              <h3 class="card-title" data-i18n="experiences.card7.title">Séminaires &amp; événements d'entreprise</h3>
+              <div class="card-reveal">
+                <p class="card-desc" data-i18n="experiences.card7.desc">Salles de réception, terrasses, hébergements — un cadre rare pour réunir, créer, célébrer.</p>
+                <span class="card-cta" data-i18n="experiences.cta">Découvrir →</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="galerie" class="section section--galerie" aria-label="Galerie">
+        <header class="gallery-header">
+          <p class="overline" data-reveal data-i18n="galerie.eyebrow">Carnet visuel</p>
+          <h2 class="gallery-title" data-reveal data-i18n="galerie.title">Lanniron, <em>en images</em>.</h2>
+        </header>
+
+        <div class="gallery-tunnel">
+          <ul class="gallery-track" aria-label="Carnet visuel du domaine">
+            <li class="gallery-item gallery-item--1"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1671447250/ori/orangerie-lanniron-diaporama-camping3-jpg.jpg" alt="Vue aérienne du domaine de Lanniron" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--2"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1671447250/ori/orangerie-lanniron-diaporama-camping18-jpg.jpg" alt="Hébergement au cœur du parc de Lanniron" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--3"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1671447251/ori/orangerie-lanniron-diaporama-camping23-jpg.jpg" alt="Sentier dans les jardins du domaine" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--4"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1719404387/ori/piscine-couverte-7-jpg-2.jpg" alt="Piscine couverte de Lanniron" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--5"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1671447252/ori/orangerie-lanniron-diaporama-camping29-jpg.jpg" alt="Allée fleurie du parc de Lanniron" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--6"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1740482439/ori/sunelia-orangerie-de-lanniron-cphoto911-29-jpg-2.jpg" alt="Architecture du château de Lanniron" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--7"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1675172615/ori/suneliaphoto911-09-2021-61-jpg.jpg" alt="Détail du jardin paysager historique" loading="lazy" /></li>
+            <li class="gallery-item gallery-item--8"><img class="gallery-item-media" src="https://lanniron.com/fr/images/1738851415/ori/14-ws9a3474plage-jpg.jpg" alt="Plage de Cornouaille à proximité de Lanniron" loading="lazy" /></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" class="section section--contact" aria-label="Réservation">
+        <div class="contact-bg" aria-hidden="true"></div>
+        <div class="contact-inner">
+          <header class="contact-header">
+            <p class="overline" data-reveal data-i18n="contact.eyebrow">Réservez votre séjour</p>
+            <h2 class="contact-title" data-reveal data-i18n="contact.title">Vivez Lanniron, <em>maintenant</em>.</h2>
+            <p class="contact-sub" data-reveal data-i18n="contact.subtitle">Choisissez vos dates, votre hébergement, et laissez-nous prendre soin du reste.</p>
+          </header>
+
+          <form class="search-bar" data-reveal aria-label="Rechercher un séjour" novalidate>
+            <label class="search-field">
+              <span class="search-label" data-i18n="contact.arrival">Arrivée</span>
+              <input type="date" name="arrival" class="search-input" />
+            </label>
+            <label class="search-field">
+              <span class="search-label" data-i18n="contact.departure">Départ</span>
+              <input type="date" name="departure" class="search-input" />
+            </label>
+            <label class="search-field">
+              <span class="search-label" data-i18n="contact.lodging">Hébergement</span>
+              <select name="lodging" class="search-input" data-i18n-options="contact.lodging.options">
+                <option>Lodge luxe</option>
+                <option>Mobil-home</option>
+                <option>Gîte</option>
+                <option>Cottage</option>
+                <option>Emplacement</option>
+              </select>
+            </label>
+            <label class="search-field">
+              <span class="search-label" data-i18n="contact.travelers">Voyageurs</span>
+              <select name="travelers" class="search-input" data-i18n-options="contact.travelers.options">
+                <option>2 adultes</option>
+                <option>2 adultes + 1 enfant</option>
+                <option>2 adultes + 2 enfants</option>
+                <option>4 adultes</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--primary search-submit" data-i18n="contact.search">Rechercher</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col footer-col--brand">
+            <p class="footer-brand">L'Orangerie de Lanniron <span data-i18n="footer.brand.since">— depuis 1833</span></p>
+            <p class="footer-tagline" data-i18n="footer.brand.tagline">Domaine familial du XVIIᵉ siècle, niché sur 45 hectares à Quimper, en cœur de Cornouaille.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-title" data-i18n="footer.col2.title">Découvrir</h3>
+            <ul class="footer-links">
+              <li><a href="#histoire" data-i18n="footer.col2.link1">Histoire</a></li>
+              <li><a href="#experiences" data-i18n="footer.col2.link2">Expériences</a></li>
+              <li><a href="#galerie" data-i18n="footer.col2.link3">Galerie</a></li>
+              <li><a href="#contact" data-i18n="footer.col2.link4">Réserver</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-title" data-i18n="footer.col3.title">Séjourner</h3>
+            <ul class="footer-links">
+              <li><a href="#contact" data-i18n="footer.col3.link1">Lodges &amp; cottages</a></li>
+              <li><a href="#contact" data-i18n="footer.col3.link2">Mobil-homes</a></li>
+              <li><a href="#contact" data-i18n="footer.col3.link3">Emplacements</a></li>
+              <li><a href="#contact" data-i18n="footer.col3.link4">Longue durée</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-title" data-i18n="footer.col4.title">Contact</h3>
+            <ul class="footer-links">
+              <li><a href="tel:+33298906202">+33 (0)2 98 90 62 02</a></li>
+              <li>Quimper, Finistère</li>
+              <li><a href="#contact" data-i18n="footer.col4.link3">Newsletter</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.copyright">© 2026 L'Orangerie de Lanniron</span>
+          <span data-i18n="footer.demo">Refonte conceptuelle · Démo</span>
+        </div>
+      </div>
+    </footer>
+
+    <aside class="ui-buttons" aria-label="Contrôles de la scène 3D">
+      <button type="button" class="ui-btn is-active" data-ui="rotate" aria-label="Rotation automatique" title="Rotation automatique">↻</button>
+      <button type="button" class="ui-btn" data-ui="day" aria-label="Mode jour" title="Mode jour">☀</button>
+      <button type="button" class="ui-btn is-active" data-ui="night" aria-label="Mode nuit" title="Mode nuit">☾</button>
+      <button type="button" class="ui-btn" data-ui="reset" aria-label="Recadrer la caméra" title="Recadrer la caméra">⌂</button>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

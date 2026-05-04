@@ -1,0 +1,180 @@
+/* =========================================================
+   Hero — Image de fond + vidéo carrée centrale qui s'étend au scroll
+   "Video Expansion Text Blend" (21st.dev)
+   ========================================================= */
+
+.hero-video {
+  position: relative;
+  z-index: 5;            /* au-dessus du backdrop fixe et du canvas 3D */
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+
+/* --- Image de fond statique ------------------------------ */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.8);
+}
+
+/* --- Stage vidéo (carrée au départ → plein écran au scroll) - */
+.hero-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28vw;
+  height: 28vw;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  background: #000;
+  will-change: width, height, border-radius;
+}
+
+.hero-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* --- Texte mix-blend ------------------------------------- */
+/* Les deux mots sont empilés au centre exact du viewport, par-dessus
+   le carré vidéo. Flex column gère l'empilement vertical et le
+   centrage horizontal ; le wrapper est lui-même centré via
+   top/left:50% + translate(-50%,-50%). mix-blend-mode: difference
+   sur chaque mot fait fusionner le titre avec la vidéo. */
+.hero-text-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-word {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  line-height: 0.9;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* --- Sous-titre ------------------------------------------ */
+.hero-subtitle {
+  position: absolute;
+  bottom: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  margin: 0;
+  font-family: var(--font-ui);
+  color: #ffffff;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  mix-blend-mode: difference;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --- Bouton son ------------------------------------------ */
+/* Position absolue (= local à la section) pour ne pas polluer
+   le reste du site une fois la section dépassée. */
+.hero-sound-toggle {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity .3s var(--ease-quint),
+    border-color .3s var(--ease-quint),
+    transform .3s var(--ease-quint);
+}
+
+.hero-sound-toggle:hover {
+  opacity: 1;
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+.hero-sound-toggle svg { display: block; }
+.hero-sound-toggle .icon-unmute { display: none; }
+.hero-sound-toggle[data-muted="false"] .icon-mute   { display: none; }
+.hero-sound-toggle[data-muted="false"] .icon-unmute { display: block; }
+
+/* --- Responsive ------------------------------------------ */
+@media (max-width: 768px) {
+  .hero-stage {
+    width: 60vw;
+    height: 60vw;
+  }
+  .hero-word {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+  .hero-subtitle {
+    font-size: 0.75rem;
+    bottom: 3.5vh;
+  }
+  .hero-sound-toggle {
+    bottom: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* --- Reduced motion -------------------------------------- */
+/* Pas d'animation scroll-driven : vidéo plein écran d'emblée,
+   titre simplement centré par-dessus (pas de translation
+   horizontale). Le JS s'occupe de ne pas attacher de timeline. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
